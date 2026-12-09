@@ -1,0 +1,534 @@
+
+function Quiz_App() {
+  const [score, setScore] = useState(0);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [quizFinished, setQuizFinished] = useState(false);
+  const [answered, setAnswered] = useState(false);
+
+  const firstQuestion = Quiz_data[questionIndex];
+
+  // Show the result screen when the quiz is finished
+  if (quizFinished) {
+    return (
+      <div>
+        <h1>Quiz Completed!</h1>
+
+        <h2>
+          Your final score: {score} / {Quiz_data.length}
+        </h2>
+
+        <button
+          className="btn"
+          onClick={() => {
+            if (confirm("Do you want to restart the quiz?")) {
+              setScore(0);
+              setQuestionIndex(0);
+              setAnswered(false);
+              setQuizFinished(false);
+            }
+          }}
+        >
+          Restart Quiz
+        </button>
+      </div>
+    );
+  }
+
+  // Normal quiz screen
+  return (
+    <div>
+      <h1>My React Quiz App</h1>
+
+      <h2>{firstQuestion.question}</h2>
+
+      <div className="options">
+        {firstQuestion.options.map((option, index) => (
+          <div key={index}>
+            <button
+              onClick={() => {
+                if (answered) {
+                  return;
+                }
+
+                setAnswered(true);
+
+                if (index === firstQuestion.correct_answer) {
+                  setScore(score + 1);
+                  alert("Correct answer!");
+                } else {
+                  alert("Wrong answer!");
+                }
+              }}
+            >
+              {option}
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="buttons">
+        <button
+          className="btn"
+          onClick={() => {
+            if (!answered) {
+              alert("Please select an answer first!");
+              return;
+            }
+
+            if (questionIndex < Quiz_data.length - 1) {
+              setQuestionIndex(questionIndex + 1);
+              setAnswered(false);
+            } else {
+              setQuizFinished(true);
+            }
+          }}
+        >
+          Next Question
+        </button>
+
+        <button
+          className="btn"
+          onClick={() => {
+            if (confirm("Do you want to restart the quiz?")) {
+              setScore(0);
+              setQuestionIndex(0);
+              setAnswered(false);
+              setQuizFinished(false);
+            }
+          }}
+        >
+          Restart Quiz
+        </button>
+      </div>
+
+      <h1>Score: {score}</h1>
+    </div>
+  );
+}
+*******************************************updated react quiz app code *****************************************************************
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Quiz App</title>
+
+  <!-- Loads the React library, which lets us build UI using components. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+
+  <!-- Loads ReactDOM, which displays React components inside the HTML page. -->
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+
+  <!-- Babel allows the browser to understand JSX syntax in this example. -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Connects our separate CSS file to this HTML document. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--
+    This is the root container in our HTML.
+    React will display the quiz inside this empty div.
+    React updates the content inside it when the component's state changes.
+  -->
+  <div id="container"></div>
+
+  <!--
+    text/babel tells Babel to process the JSX in this script.
+    In a production React project, JSX is usually compiled during the build.
+  -->
+  <script type="text/babel">
+
+    // useState is a React Hook used to store and update component state.
+    // We take it from the React object loaded by the CDN.
+    const { useState } = React;
+
+
+    // QUIZ DATA
+    // This array stores all the questions and their answer options.
+    // Each object represents one question.
+    const Quiz_data = [
+      {
+        question: "Which is the correct HTML5 document type declaration",
+
+        // An array containing the four answer options.
+        options: [
+          "<!DOCTYPE html>",
+          "<!DOCTYPE>",
+          "<html5>",
+          "<!DOCTYPE html5>"
+        ],
+
+        // The index of the correct option.
+        // JavaScript array indexes start at 0, so 0 means the first option.
+        correct_answer: 0
+      },
+
+      {
+        question: "Which CSS property value combination activates a flexible box container",
+        options: [
+          "position: relative;",
+          "box-sizing: border-box",
+          "flex-direction: row",
+          "display: flex"
+        ],
+
+        // Index 3 refers to the fourth option: "display: flex".
+        correct_answer: 3
+      },
+
+      {
+        question: "Which HTML tag represents the largest main heading on a web page",
+        options: [
+          "<h6>",
+          "<h1>",
+          "<head>",
+          "<header>"
+        ],
+        correct_answer: 1
+      },
+
+      {
+        question: "Which HTML tag is used to create a hyperlink to another web page",
+        options: [
+          "<a>",
+          "<h1>",
+          "<p>",
+          "<href>"
+        ],
+        correct_answer: 0
+      },
+
+      {
+        question: "Which array method appends an element to the end of an array and returns the updated length",
+        options: [
+          "shift()",
+          "push()",
+          "pop()",
+          "unshift()"
+        ],
+        correct_answer: 1
+      }
+    ];
+
+
+    // CHILD COMPONENT
+    // A component is a reusable piece of UI.
+    // This component receives data from its parent through props.
+    function Question(props) {
+
+      // props.text contains the question passed by the parent.
+      // Curly braces let us insert a JavaScript expression into JSX.
+      return <h2>{props.text}</h2>;
+    }
+
+
+    // PARENT COMPONENT
+    // This component controls the quiz, score, navigation and results.
+    function Quiz_App() {
+
+      // STATE 1: Stores the user's score.
+      // Initial value is 0.
+      const [score, setScore] = useState(0);
+
+      // STATE 2: Tracks which question is currently displayed.
+      // Index 0 means the first question.
+      const [questionIndex, setQuestionIndex] = useState(0);
+
+      // Gets the current question object from the quiz data array.
+      // When questionIndex changes, firstQuestion refers to a new object.
+      const firstQuestion = Quiz_data[questionIndex];
+
+      // STATE 3: Tracks whether the quiz has finished.
+      // Initially false, so the question screen is displayed.
+      const [quizFinished, setQuizFinished] = useState(false);
+
+      // STATE 4: Tracks whether the user has answered the current question.
+      // It prevents another answer from being counted after an answer is selected.
+      const [answered, setAnswered] = useState(false);
+
+
+      // CONDITIONAL RENDERING: RESULTS SCREEN
+      // If quizFinished is true, display the results instead of the quiz.
+      if (quizFinished) {
+        return (
+          <div>
+            <h1>Quiz Completed!</h1>
+
+            {/* Displays the score and total number of questions. */}
+            <h2>
+              Your final score: {score} / {Quiz_data.length}
+            </h2>
+
+            <button
+              className="btn"
+
+              // Runs this function when the Restart Quiz button is clicked.
+              onClick={() => {
+
+                // confirm() displays a browser confirmation dialog.
+                // The reset happens only if the user confirms.
+                if (confirm("Do you want to restart the quiz?")) {
+
+                  // Reset the score to its initial value.
+                  setScore(0);
+
+                  // Return to the first question.
+                  setQuestionIndex(0);
+
+                  // Allow the user to answer the first question again.
+                  setAnswered(false);
+
+                  // Hide the results screen and show the quiz again.
+                  setQuizFinished(false);
+                }
+              }}
+            >
+              Restart Quiz
+            </button>
+          </div>
+        );
+      }
+
+
+      // QUIZ SCREEN
+      // This is displayed when quizFinished is false.
+      return (
+        <div>
+          <h1>My React Quiz App</h1>
+
+          {/*
+            Render the Question child component.
+            The parent passes the current question text through the text prop.
+            This is an example of passing data from parent to child.
+          */}
+          <Question text={firstQuestion.question} />
+
+
+          {/* ANSWER OPTIONS */}
+          <div className="options">
+
+            {/*
+              map() loops through the current question's options.
+              For each option, it returns a div containing a button.
+              option = the option's text.
+              index = the option's position, starting from 0.
+            */}
+            {firstQuestion.options.map((option, index) =>
+
+              // key helps React identify each item in this rendered list.
+              <div key={index}>
+
+                <button
+
+                  // onClick runs this function when an answer is selected.
+                  onClick={() => {
+
+                    // If an answer was already selected, stop here.
+                    // return exits this function without running the rest.
+                    if (answered) return;
+
+                    // Mark the current question as answered.
+                    setAnswered(true);
+
+
+                    // Compare the selected option's index with the correct index.
+                    if (index === firstQuestion.correct_answer) {
+
+                      // If they match, increase the score by 1.
+                      setScore(score + 1);
+
+                      // alert() displays a browser message.
+                      alert("Correct answer!");
+
+                    } else {
+
+                      // If the indexes do not match, the answer is incorrect.
+                      alert("Wrong answer!");
+                    }
+
+
+                    // Check whether this is the final question.
+                    // Array indexes begin at 0, so the final index is length - 1.
+                    if (questionIndex === Quiz_data.length - 1) {
+
+                      // If it is the final question, show the results screen.
+                      setQuizFinished(true);
+                    }
+                  }}
+                >
+                  {/* Display the current option's text inside the button. */}
+                  {option}
+                </button>
+
+              </div>
+            )}
+          </div>
+
+
+          {/* NAVIGATION AND RESTART BUTTONS */}
+          <div className="buttons">
+
+            <button
+              className="btn"
+
+              // Handles navigation to the next question.
+              onClick={() => {
+
+                // Do not allow navigation until an answer is selected.
+                if (!answered) {
+                  alert("Please select an answer first!");
+
+                  // Stop the function so the question does not change.
+                  return;
+                }
+
+                // Check whether another question exists after the current one.
+                if (questionIndex < Quiz_data.length - 1) {
+
+                  // Increase the index to display the next question.
+                  setQuestionIndex(questionIndex + 1);
+
+                  // Reset the answer status for the new question.
+                  setAnswered(false);
+
+                } else {
+
+                  // If no question remains, show the final results.
+                  setQuizFinished(true);
+                }
+              }}
+            >
+              Next Question
+            </button>
+
+
+            <button
+              className="btn"
+
+              // This restart button is available on the quiz screen.
+              onClick={() => {
+
+                // Ask for confirmation before resetting the quiz.
+                if (confirm("Do you want to restart the quiz?")) {
+
+                  // Restore all state values to their initial values.
+                  setScore(0);
+                  setQuestionIndex(0);
+                  setAnswered(false);
+                  setQuizFinished(false);
+                }
+              }}
+            >
+              Restart Quiz
+            </button>
+          </div>
+
+
+          {/* Display the score while the quiz is in progress. */}
+          <h1>Score: {score}</h1>
+
+        </div>
+      );
+    }
+
+
+    // REACT RENDERING
+    // Find the HTML element whose id is "container".
+    // createRoot() creates a React root for that element.
+    // render() displays our Quiz_App component inside that root.
+    ReactDOM.createRoot(document.getElementById("container"))
+      .render(<Quiz_App />);
+
+  </script>
+
+</body>
+</html>
+```
+```css
+/* Styles the entire webpage. */
+body {
+  /* Sets a light background colour for the page. */
+  background-color: #f0f4f8;
+
+  /* Adds space between the page edges and its content. */
+  padding: 40px;
+}
+
+
+/* Selects the HTML element with id="container". */
+#container {
+  /* Prevents the quiz container from becoming wider than 600px. */
+  max-width: 600px;
+
+  /* Gives the quiz container a white background. */
+  background-color: white;
+
+  /* Adds space between the container's border and its content. */
+  padding: 50px;
+
+  /* Rounds the corners of the container. */
+  border-radius: 12px;
+
+  /* Adds a soft shadow around the container. */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Selects all h1 headings on the page. */
+h1 {
+  /* Aligns the heading text to the centre. */
+  text-align: center;
+
+  /* Sets the heading text colour. */
+  color: #d316ad;
+}
+
+
+/* Selects the div with class="options". */
+.options {
+  /* Uses CSS Grid to arrange the answer options in a grid. */
+  display: grid;
+
+  /* Creates two equal-width columns. */
+  grid-template-columns: 1fr 1fr;
+
+  /* Adds 16px of space between grid items. */
+  gap: 16px;
+
+  /* Adds 24px of vertical margin around the options section. */
+  margin: 24px 0;
+}
+
+
+/* Selects the div with class="buttons". */
+.buttons {
+  /* Uses Flexbox to arrange the navigation buttons in a row. */
+  display: flex;
+
+  /* Adds 20px of space between the buttons. */
+  gap: 20px;
+}
+
+
+/* Selects every element with class="btn". */
+.btn {
+  /* Sets the button background colour. */
+  background-color: #7065c8;
+
+  /* Rounds the button's corners. */
+  border-radius: 8px;
+
+  /* Adds space inside the button. */
+  padding: 14px;
+
+  /* Sets the text size inside the button. */
+  font-size: 15px;
+
+  /* Makes the button text white. */
+  color: white;
+
+  /* Allows the button to grow and share available flex space. */
+  flex: 1;
+}
+```
