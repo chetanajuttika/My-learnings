@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form controls</title>
+</head>
+<body>
+    <form method="post">
+
+        <fieldset>
+            <legend>Form controls</legend>
+            <h1> Course Registration</h1>
+
+      <label for="student_name">Student Name : </label>
+      <input type="text" id="student_name" name="student_name" required><br>
+      <br>
+      <label>learning mode</label><br>
+      <br>
+      <input type="radio" id="online" name="mode_type" value="online" required>
+      <label for="online">online</label>
+      
+      <br>
+      <input type="radio" id="offline" name="mode_type" value="offline">
+      <label for="offline">offline</label>
+      
+      <br>
+      <input type="radio" id="hybrid" name="mode_type" value="hybrid">
+      <label for="hybrid">hybrid</label><br>
+ 
+      <br>
+      <label>skills</label><br>
+      <br>
+      <input type="checkbox" id="html" name="skills" value="html">
+      <label for="html">HTML</label><br>
+
+      <input type="checkbox" id="css" name="skills" value="css">
+      <label for="css">CSS</label><br>
+
+      <input type="checkbox" id="javascript" name="skills" value="javascript">
+      <label for="javascript">JavScript</label><br>
+
+      <input type="checkbox" id="python" name="skills" value="python">
+      <label for="python">Python</label><br>
+      <br>
+
+      <label for="country" >country</label>
+
+      <select id="country" name="country" required>
+        <option value="">select your country</option>
+        <option value="india">India</option>
+        <option value="United States">United States</option>
+        <option value="China">China</option>
+        <option value="Japan">Japan</option>
+        <option value="Italy">Italy</option>
+        <option value="France">France</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="Brazil">Brazil</option>
+
+      </select><br>
+      <br>
+      <label for = "comments">comments :</label><br>
+      <textarea id="comments" name="comments" rows="7" cols="49"></textarea>
+      
+      <br>
+      <button type="submit">submit</button>
+      <button type="reset">reset</button>
+        </fieldset>  
+    </form> 
+    
+</body>
+</html>
+<!--
+Create a file called course-registration.html.
+
+Requirements:
+
+Build a Course Registration Form containing:
+1. Heading: Course Registration.
+2. Student name — text input.
+3. Learning mode — three radio options (Online, Offline, Hybrid).
+4. Skills — four checkboxes (HTML, CSS, JavaScript, Python).
+5. Country — dropdown with at least three countries.
+6. Additional comments — textarea.
+7. Submit and Reset buttons.
+One extra challenge: Make the country field mandatory using required
+Rules:
+- Every input must have a label.
+- Radio buttons must share the same name.
+- Use different IDs.
+- Give meaningful values to your options.
+- Use semantic HTML where appropriate.
+- No CSS yet!
+-->
