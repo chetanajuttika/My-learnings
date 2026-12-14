@@ -1,0 +1,97 @@
+Question :
+
+Let's play florist. Declare six variables, remembering to name them according to their purpose:
+
+the price of a single rose (8) and the number of roses you have (70)
+the price of a single lily (10) and the number of lilies you have (50)
+the price of a single tulip (2) and the number of tulips you have (120)
+Now declare three variables, one each for the roses, lilies, and tulips you have, in which you place their total price. Insert the corresponding values into the variables using the variables declared in the previous step. Finally, declare a variable in which you store the price of all your flowers (again, use the previous variables for initialization). Display all inventory information in the console in the following form:
+
+Output
+Rose – unit price: 8 , quantity: 70 , value: 560
+Lily – unit price: 10 , quantity: 50 , value: 500
+Tulip – unit price: 2 , quantity: 120 , value: 240
+Total: 1300
+
+method 1 :
+
+let rose;
+rose = 8
+let lily;
+lily = 10;
+let tulip;
+tulip = 2;
+let rose_quantity = 70;
+
+let lily_quantity = 50;
+
+let tulip_quantity = 120;
+
+let rose_value = rose*rose_quantity;
+
+let lily_value = lily*lily_quantity ;
+
+let tulip_value = tulip*tulip_quantity;
+
+console.log("Rose - unit price: ", rose , "quantity: " ,rose_quantity , "value: ", rose_value );
+console.log("Lily - unit price: " ,lily , "quantity: " ,lily_quantity , "value: ", lily_value);
+console.log("Tulip - unit price: " ,tulip , "quantity: " ,tulip_quantity , "value: ", tulip_value);
+ 
+
+method 2 : using  function ()
+
+function Florist(){
+let Rose = 8;
+let Lily = 10;
+let Tulip = 2;
+let rose_quantity = 70;
+let lily_quantity = 50;
+let tulip_quantity = 120;
+let rose_value = Rose*rose_quantity;
+let lily_value = Lily*lily_quantity;
+let tulip_value = Tulip*tulip_quantity;
+let Total = rose_value + lily_value + tulip_value;
+console.log("Rose - unit price: ", Rose , "quantity: " ,rose_quantity , "value: " ,rose_value );
+
+console.log("Lily - unit price: ", Lily , "quantity: " ,lily_quantity , "value: " ,lily_value);
+
+console.log("Tulip - unit price: " ,Tulip , "quantity: " ,tulip_quantity , "value: " ,tulip_value)
+
+console.log(Total);
+
+console.log(rose_value = Rose*rose_quantity);
+console.log(lily_value = Lily*lily_quantity);
+console.log(tulip_value = Tulip*tulip_quantity) ;
+console.log(Total = rose_value+lily_value+tulip_value );
+
+}
+
+console.log(Florist())
+
+Question 2 :
+
+Objectives
+Familiarize the student with:
+
+variables (i.e. naming, declaring, initializing and modifying their values)
+Scenario
+Our task will be to create a list of contacts. Initially, the list will be quite simple: we will only write three people to it using the data shown in the table below. In the rest of the course, you will return to this script and systematically extend it with new functionality, using the newly learned elements of JavaScript.
+
+
+Declare and initialize the variables where you will store all the information (nine variables in total). Display in the console information about the first and last contact in the form: name/phone/email
+
+
+let name1 = "Maxwell Wright";
+let name2 = "Raja Villarreal";
+let name3 = "Helen Richards";
+let phone1 = ("(" + 0191 + ")" + " " + 719 + " " + 6495);
+let phone2 = (0866+ " " +398+ " " +2895 );
+let phone3 = (0800+" "+1111) ;
+
+let email1 = "Curabitur.egestas.nun@nonummyac.co.uk";
+let email2 = "posuere.vulputate@sed.com";
+let email3 = "libero@covallis.edu";
+
+console.log("Name :" , name1 , "Phone : " , phone1 , "Email :" , email1);
+console.log("Name :" , name2 , "Phone :" , phone2 , "Email :" , email2);
+console.log("Name:" , name3 , "Phone :" , phone3 , "Email :" , email3);
